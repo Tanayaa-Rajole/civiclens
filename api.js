@@ -1,0 +1,3 @@
+const API=import.meta.env.VITE_API_URL||"http://localhost:8000/api";
+async function request(path,options={}){const r=await fetch(`${API}${path}`,{headers:{"Content-Type":"application/json",...(options.headers||{})},...options});if(!r.ok)throw new Error(await r.text());return r.json()}
+export const api={stats:()=>request("/stats"),submissions:()=>request("/submissions"),issues:()=>request("/issues"),priorities:()=>request("/priorities"),heatmap:()=>request("/heatmap"),budget:()=>request("/budget"),seed:()=>request("/seed",{method:"POST"}),reset:()=>request("/reset",{method:"DELETE"}),createSubmission:d=>request("/submissions",{method:"POST",body:JSON.stringify(d)})};
